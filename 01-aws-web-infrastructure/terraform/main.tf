@@ -114,3 +114,44 @@ resource "aws_key_pair" "webserver" {
     Name = "web-infrastructure-key"
   }
 }
+
+# Criação da instância EC2 do servidor web
+resource "aws_instance" "webserver" {
+  ami                         = data.aws_ami.amazon_linux.id
+  instance_type               = var.instance_type
+  subnet_id                   = aws_subnet.public_1.id
+  vpc_security_group_ids      = [aws_security_group.webserver.id]
+  key_name                    = aws_key_pair.webserver.key_name
+  associate_public_ip_address = true
+  monitoring                  = false
+
+  # Script de configuração inicial da instância
+  user_data                   = file("${path.module}/scripts/user-data.sh")
+  user_data_replace_on_change = true
+
+  # Configuração dos créditos de CPU
+  credit_specification {
+    cpu_credits = "standard"
+  }
+
+  # Configuração do volume raiz da instância
+  root_block_device {
+    volume_type           = "gp3"
+    volume_size           = 8
+    encrypted             = true
+    delete_on_termination = true
+
+    tags = {
+      Name = "web-infrastructure-ebs"
+    }
+  }
+
+  # Garante que a rota pública esteja associada antes da criação da EC2
+  depends_on = [
+    aws_route_table_association.public_1
+  ]
+
+  tags = {
+    Name = "web-infrastructure-ec2"
+  }
+}
