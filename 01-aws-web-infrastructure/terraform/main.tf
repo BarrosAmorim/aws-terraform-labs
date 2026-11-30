@@ -67,3 +67,50 @@ resource "aws_route_table_association" "public_2" {
   subnet_id      = aws_subnet.public_2.id
   route_table_id = aws_route_table.public.id
 }
+
+# Criação do Security Group do servidor web
+resource "aws_security_group" "webserver" {
+  name        = "web-infrastructure-sg"
+  description = "Controla o trafego de rede do servidor web"
+  vpc_id      = aws_vpc.main.id
+
+  # Permite acesso SSH somente pelo IP público consultado
+  ingress {
+    description = "Acesso SSH restrito ao IP publico"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["${chomp(data.http.my_ip.response_body)}/32"]
+  }
+
+  # Permite acesso público ao servidor web
+  ingress {
+    description = "Acesso HTTP publico"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  # Permite todo o tráfego de saída IPv4
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "web-infrastructure-sg"
+  }
+}
+
+# Registro da chave pública SSH na AWS
+resource "aws_key_pair" "webserver" {
+  key_name   = "aws-web-infrastructure"
+  public_key = file(pathexpand("~/.ssh/aws-web-infrastructure.pub"))
+
+  tags = {
+    Name = "web-infrastructure-key"
+  }
+}
