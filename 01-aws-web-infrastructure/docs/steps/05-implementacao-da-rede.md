@@ -103,18 +103,6 @@ Após salvar o arquivo e executar novamente o comando, os sete recursos foram ap
 
 Aprendi que uma configuração válida não significa necessariamente que ela esteja completa. Por isso, é importante comparar o resultado do planejamento com a arquitetura definida.
 
-## Custos e decisões técnicas
-
-Os recursos de rede configurados não possuem cobrança direta por hora.
-
-Mantive uma única tabela de rotas compartilhada e não utilizei NAT Gateway, pois não existem subnets privadas neste projeto.
-
-O uso futuro de IPv4 público e a transferência de dados poderão gerar cobranças.
-
-Nenhum recurso foi provisionado nesta etapa.
-
-**Custo acumulado: US$ 0,00.**
-
 ## O que aprendi
 
 Aprendi a configurar uma rede personalizada na AWS utilizando Terraform, compreender a função dos CIDRs, consultar informações através de Data Sources e trabalhar com dependências implícitas.
