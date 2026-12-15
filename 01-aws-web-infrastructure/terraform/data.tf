@@ -5,7 +5,7 @@ data "aws_availability_zones" "available" {
 
 # Consulta o endereço IP público da conexão
 data "http" "my_ip" {
-  url = "https://checkip.amazonaws.com"
+  url = "https://api.ipify.org"
 }
 
 # Consulta a AMI oficial mais recente do Amazon Linux 2023 ARM64

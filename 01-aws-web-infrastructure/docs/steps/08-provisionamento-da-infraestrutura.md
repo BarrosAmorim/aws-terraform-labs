@@ -1,4 +1,3 @@
-cat > docs/steps/08-provisionamento-da-infraestrutura.md <<'EOF'
 # 08 — Provisionamento da infraestrutura
 
 ## Objetivo
